@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="LB Tec: assistência técnica de PCs e notebooks e desenvolvimento web em Salvador-BA. Formatação, manutenção, upgrade e landing pages." />
+  <title>LB Tec — Assistência Técnica &amp; Desenvolvimento Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-card-hover: rgba(20, 31, 54, 0.96);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-deep: #0891b2;
+      --emerald: #10b981;
+      --scrollbar-thumb: rgba(148, 163, 184, 0.42);
+      --scrollbar-track: transparent;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px, 36px 36px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-optical-sizing: auto;
+      overflow-x: hidden;
+    }
+
+    /* Orbes luminosas animadas no fundo */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    .orb-cyan {
+      width: min(56vw, 560px);
+      height: min(56vw, 560px);
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 68%);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: floatOrbA 18s ease-in-out infinite alternate;
+      }
+    }
+
+    .orb-emerald {
+      width: min(50vw, 500px);
+      height: min(50vw, 500px);
+      bottom: -14%;
+      right: -6%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 68%);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: floatOrbB 24s ease-in-out infinite alternate;
+      }
+    }
+
+    @keyframes floatOrbA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6vw, 5vh, 0) scale(1.12); }
+    }
+
+    @keyframes floatOrbB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-5vw, -6vh, 0) scale(1.1); }
+    }
+
+    /* Entrada coreografada em cascata (opt-in para motion) */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) backwards;
+      }
+    }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        grid-template-columns: 1fr;
+        padding: 28px 18px 48px;
+        gap: 32px;
+      }
+    }
+
+    /* Coluna esquerda: marca, serviços e modalidades */
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #041019;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.25);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-handle {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .brand-handle:hover {
+      text-decoration: underline;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      flex-shrink: 0;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pulseRing 2.2s infinite;
+      }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+      color: #f8fafc;
+    }
+
+    .hero-accent {
+      color: var(--cyan);
+    }
+
+    .hero-sub {
+      color: var(--text-soft);
+      font-size: 16.5px;
+      line-height: 1.68;
+      max-width: 56ch;
+      margin-bottom: 36px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 620px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Efeito Spotlight interativo nos cards */
+    .glass-card,
+    .mode-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::after,
+    .mode-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.14), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-card.web::after,
+    .mode-card.free::after {
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.15), transparent 70%);
+    }
+
+    .glass-card:hover::after,
+    .mode-card:hover::after {
+      opacity: 1;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-3px);
+      }
+    }
+
+    .glass-card.web:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+
+    .glass-card:hover .card-icon {
+      @media (prefers-reduced-motion: no-preference) {
+        transform: scale(1.08) rotate(-3deg);
+      }
+    }
+
+    .glass-card.web .card-icon {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.25);
+      color: var(--emerald);
+    }
+
+    .glass-card h2 {
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .glass-card ul {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .glass-card li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .glass-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .glass-card.web li::before {
+      background: var(--emerald);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 620px) {
+      .modes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: border-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mode-card:hover {
+      border-color: rgba(148, 163, 184, 0.32);
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-2px);
+      }
+    }
+
+    .mode-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mode-card.free .mode-tag {
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.22);
+    }
+
+    .mode-card h3 {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .mode-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Coluna direita: Chat widget moderno */
+    .chat-box {
+      position: sticky;
+      top: 32px;
+      background: rgba(11, 18, 32, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 60px rgba(2, 6, 23, 0.72),
+        0 0 0 1px rgba(34, 211, 238, 0.08);
+      display: flex;
+      flex-direction: column;
+      height: min(660px, calc(100dvh - 64px));
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .chat-box:focus-within {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow:
+        0 24px 60px rgba(2, 6, 23, 0.78),
+        0 0 28px rgba(34, 211, 238, 0.12);
+    }
+
+    @media (max-width: 920px) {
+      .chat-box {
+        position: static;
+        height: min(560px, 78dvh);
+      }
+    }
+
+    .chat-header {
+      padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(8, 145, 178, 0.22));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #041019;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .chat-header .title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .chat-header .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 22px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      .messages {
+        scrollbar-width: auto;
+      }
+      .messages::-webkit-scrollbar {
+        width: 8px;
+      }
+      .messages::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 999px;
+      }
+      .messages::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      opacity: 1;
+      translate: 0 0;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+          translate 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @starting-style {
+        .msg.bot {
+          opacity: 0;
+          translate: -10px 8px;
+        }
+        .msg.user {
+          opacity: 0;
+          translate: 10px 8px;
+        }
+      }
+    }
+
+    .msg.bot {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      background: linear-gradient(135deg, var(--cyan-deep), #0e7490);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 6px 18px rgba(8, 145, 178, 0.25);
+    }
+
+    .typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 13px 16px;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: 0.45;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: typingDot 1.2s infinite ease-in-out;
+      }
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.18s; }
+    .typing span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes typingDot {
+      0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* Badge animado de pedido registrado/encaminhado */
+    .order-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 12px;
+      opacity: 1;
+      translate: 0 0;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 0.3s ease-out, translate 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @starting-style {
+        .order-badge {
+          opacity: 0;
+          translate: 0 6px;
+        }
+      }
+    }
+
+    .order-badge svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: checkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+    }
+
+    @keyframes checkPop {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 2px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .wa-btn:hover {
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-1px);
+      }
+      filter: brightness(1.08);
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.7);
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-replies button {
+      font-family: var(--font-body);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      background: rgba(34, 211, 238, 0.08);
+      color: #a5f3fc;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: revealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-delay, 0ms) backwards;
+      }
+    }
+
+    .quick-replies button:hover {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #041019;
+    }
+
+    .quick-replies button:active {
+      @media (prefers-reduced-motion: no-preference) {
+        transform: scale(0.96);
+      }
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      padding: 14px 18px;
+      background: rgba(9, 14, 26, 0.95);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-form input {
+      flex: 1;
+      font-family: var(--font-body);
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      letter-spacing: 0;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chat-form input::placeholder {
+      color: var(--muted);
+    }
+
+    .chat-form input:focus-visible {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+    }
+
+    .chat-form button {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #041019;
+      border: none;
+      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .chat-form button svg {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chat-form button:hover:not(:disabled) {
+      filter: brightness(1.06);
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-1px);
+      }
+    }
+
+    .chat-form button:hover:not(:disabled) svg {
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    .chat-form button.sending {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: sendPulse 0.36s ease;
+      }
+    }
+
+    @keyframes sendPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+
+    .chat-form button:focus-visible,
+    .quick-replies button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .chat-form button:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+    .site-footer {
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 8px auto 32px; padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; line-height: 1.7; text-align: center;
+    }
+    .site-footer strong { color: var(--text-soft); }
+    .site-footer a { color: var(--cyan); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-emerald"></div>
+  </div>
+
+  <main class="page">
+    <section>
+      <header class="brand-bar reveal" style="--delay: 0ms;">
+        <div class="brand-id">
+          <div class="monogram" aria-hidden="true">LB</div>
+          <div>
+            <div class="brand-name">LB Tec</div>
+            <a class="brand-handle" href="https://www.instagram.com/lbtec_/" target="_blank" rel="noopener noreferrer">@lbtec_</a>
+          </div>
+        </div>
+        <div class="location-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Salvador • BA</span>
+        </div>
+      </header>
+
+      <h1 class="reveal" style="--delay: 80ms;">Seu PC voando e sua marca <span class="hero-accent">no ar.</span></h1>
+      <p class="hero-sub reveal" style="--delay: 140ms;">
+        Assistência técnica autônoma para computadores e notebooks, além de desenvolvimento web sob medida. Faça sua triagem e peça seu orçamento aqui mesmo em menos de 1 minuto.
+      </p>
+
+      <div class="services-grid">
+        <article class="glass-card reveal" style="--delay: 200ms;">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8" />
+              <path d="M12 17v4" />
+            </svg>
+          </div>
+          <h2>Assistência Técnica de PCs &amp; Notebooks</h2>
+          <ul>
+            <li>Formatação completa com opção de backup seguro</li>
+            <li>Limpeza, troca de pasta térmica e correção de lentidão</li>
+            <li>Upgrade de SSD, memória RAM, fonte e placa de vídeo</li>
+          </ul>
+        </article>
+
+        <article class="glass-card web reveal" style="--delay: 280ms;">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <h2>Desenvolvimento Web &amp; Landing Pages</h2>
+          <ul>
+            <li>Páginas modernas, rápidas e prontas para o celular</li>
+            <li>Foco em conversão e captação direta de clientes</li>
+            <li>Projetos sob medida para profissionais e negócios locais</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="section-label reveal" style="--delay: 320ms;">Como funciona o atendimento</div>
+      <div class="modes-grid">
+        <div class="mode-card reveal" style="--delay: 360ms;">
+          <span class="mode-tag">Taxa de frete</span>
+          <h3>Domicílio / Busca</h3>
+          <p>Buscamos seu equipamento ou atendemos no local conforme o serviço.</p>
+        </div>
+        <div class="mode-card free reveal" style="--delay: 420ms;">
+          <span class="mode-tag">Sem taxa</span>
+          <h3>Trazer no local</h3>
+          <p>Você entrega o equipamento direto com a gente no horário combinado.</p>
+        </div>
+        <div class="mode-card free reveal" style="--delay: 480ms;">
+          <span class="mode-tag">Rápido e online</span>
+          <h3>Remoto AnyDesk</h3>
+          <p>Suporte à distância para otimização, sistema e demandas online.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-box reveal" style="--delay: 160ms;" aria-label="Atendimento e orçamento LB Tec">
+      <div class="chat-header">
+        <div class="chat-avatar" aria-hidden="true">LB</div>
+        <div>
+          <div class="title">Atendente LB Tec</div>
+          <div class="status" id="statusLabel">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Online agora · Orçamento rápido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="quick-replies" id="quickReplies"></div>
+
+      <form class="chat-form" id="chatForm">
+        <input
+          id="chatInput"
+          type="text"
+          aria-label="Digite sua mensagem para a LB Tec"
+          placeholder="Descreva seu PC ou projeto..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="sendBtn" aria-label="Enviar mensagem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2L11 13" />
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+          </svg>
+        </button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>LB Tec</strong> · Bruno Brito Lopes · Assistência técnica de computadores e desenvolvimento web</p>
+    <p>Salvador - BA, Brasil · Atendimento autônomo (domicílio, entrega no local ou remoto)</p>
+    <p>WhatsApp: <a href="https://wa.me/5575982217892" target="_blank" rel="noopener noreferrer">(75) 98221-7892</a> · Instagram: <a href="https://www.instagram.com/lbtec_/" target="_blank" rel="noopener noreferrer">@lbtec_</a></p>
+    <p>© 2026 LB Tec</p>
+  </footer>
+
+
+  <script>
+    const SLUG = "lb-tec";
+    const QUICK = [
+      "Formatação ou manutenção de PC",
+      "Quero fazer upgrade (SSD/RAM)",
+      "Orçamento de Landing Page / Site",
+      "Como funciona o atendimento?"
+    ];
+    const DEFAULT_PROVIDER = "auto";
+    const history = [];
+
+    const messagesEl = document.getElementById('messages');
+    const quickEl = document.getElementById('quickReplies');
+    const formEl = document.getElementById('chatForm');
+    const inputEl = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const statusTextEl = document.querySelector('#statusLabel span:last-child');
+
+    // Efeito spotlight seguindo o ponteiro apenas em dispositivos com mouse/trackpad
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.glass-card, .mode-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    function addMsg(text, role) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function addOrderBadge() {
+      const badge = document.createElement('div');
+      badge.className = 'order-badge';
+      badge.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>' +
+        '<span>Orçamento registrado e encaminhado à equipe</span>';
+      messagesEl.appendChild(badge);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showTyping() {
+      const div = document.createElement('div');
+      div.className = 'msg bot typing';
+      div.setAttribute('aria-label', 'Digitando');
+      div.innerHTML = '<span></span><span></span><span></span>';
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function offlineReply(userText) {
+      const t = userText.toLowerCase();
+      if (t.includes('format') || t.includes('manuten') || t.includes('pc') || t.includes('lento')) {
+        return 'Fazemos formatação, limpeza e manutenção completa de PCs e notebooks! Me diga: é notebook ou PC de mesa, e qual problema está dando?';
+      }
+      if (t.includes('upgrade') || t.includes('ssd') || t.includes('ram')) {
+        return 'Ótima escolha! Um upgrade de SSD ou memória RAM dá vida nova ao equipamento. É PC de mesa ou notebook, e qual peça você quer atualizar?';
+      }
+      if (t.includes('site') || t.includes('landing') || t.includes('web') || t.includes('página')) {
+        return 'Criamos sites e landing pages sob medida! Qual é o ramo do seu negócio e o objetivo principal da página?';
+      }
+      if (t.includes('atendimento') || t.includes('funciona') || t.includes('orçamento') || t.includes('orcamento')) {
+        return 'A LB Tec atende em Salvador-BA com busca em domicílio (frete), entrega no local (sem taxa) ou suporte remoto via AnyDesk. Qual serviço você precisa hoje?';
+      }
+      return 'Fala! Sou o atendente da LB Tec (@lbtec_). Posso ajudar com Formatação/Manutenção, Upgrade de PC ou Site/Landing Page. Qual você precisa hoje?';
+    }
+
+    async function sendMessage(text) {
+      if (!text.trim()) return;
+      addMsg(text, 'user');
+      history.push({ role: 'user', content: text });
+      inputEl.value = '';
+      sendBtn.classList.remove('sending');
+      void sendBtn.offsetWidth;
+      sendBtn.classList.add('sending');
+      sendBtn.disabled = true;
+      statusTextEl.textContent = 'Digitando...';
+      const typingEl = showTyping();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: SLUG, provider: DEFAULT_PROVIDER, messages: history }),
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        typingEl.remove();
+        addMsg(data.reply, 'bot');
+        history.push({ role: 'assistant', content: data.reply });
+        if (data.order_saved === true) {
+          addOrderBadge();
+        }
+        if (data.whatsapp_url) {
+          const a = document.createElement('a');
+          a.href = data.whatsapp_url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'wa-btn';
+          a.textContent = '📲 Enviar resumo no WhatsApp da LB Tec';
+          messagesEl.appendChild(a);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+      } catch (err) {
+        typingEl.remove();
+        const reply = offlineReply(text);
+        addMsg(reply, 'bot');
+        history.push({ role: 'assistant', content: reply });
+      } finally {
+        sendBtn.disabled = false;
+        statusTextEl.textContent = 'Online agora · Orçamento rápido';
+        inputEl.focus();
+      }
+    }
+
+    QUICK.forEach((q, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = q;
+      btn.style.setProperty('--chip-delay', `${260 + idx * 55}ms`);
+      btn.onclick = () => sendMessage(q);
+      quickEl.appendChild(btn);
+    });
+
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendMessage(inputEl.value);
+    });
+
+    addMsg('Fala! Bem-vindo(a) à LB Tec. Posso montar seu orçamento de formatação, manutenção, upgrade de PC ou landing page. Qual serviço você tá precisando hoje?', 'bot');
+  </script>
+</body>
+</html>
