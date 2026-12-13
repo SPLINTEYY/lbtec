@@ -34,6 +34,14 @@ DEFAULT_CLAUDE_MODEL = "claude-sonnet-4-5"
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 
 _ORDER_RE = re.compile(r"\[\[\s*PEDIDO_PRONTO\s*:?\s*(\{.*?\})\s*\]\]", re.S)
+# A página do chat mostra texto puro: tira o negrito em Markdown (**x** / __x__) que a IA às vezes usa.
+_MARKDOWN_BOLD = re.compile(r"\*\*(.+?)\*\*|__(.+?)__", re.S)
+
+
+def _sem_markdown(texto: str) -> str:
+    return _MARKDOWN_BOLD.sub(lambda m: m.group(1) or m.group(2) or "", texto).replace("**", "")
+
+
 _BAD_UNICODE_ESCAPE = re.compile(r"\\u[0-9a-fA-F]{0,3}(?![0-9a-fA-F])")
 _GENERIC_NAMES = {
     "",
@@ -504,9 +512,9 @@ def extract_and_save_order(
 ) -> tuple[str, dict | None, str]:
     match = _ORDER_RE.search(reply)
     if not match:
-        return reply, None, ""
+        return _sem_markdown(reply), None, ""
 
-    clean_reply = _ORDER_RE.sub("", reply).strip()
+    clean_reply = _sem_markdown(_ORDER_RE.sub("", reply)).strip()
     order = _parse_order_json(match.group(1).strip())
 
     now = now or now_bahia()
