@@ -1,0 +1,56 @@
+{
+  "duracao_min": 60,
+  "antecedencia_horas": 2,
+  "dias_a_frente": 30,
+  "semana": {
+    "seg": [
+      "13:00-18:00",
+      {
+        "faixa": "19:00-22:00",
+        "so_remoto": true
+      }
+    ],
+    "ter": [
+      "13:00-18:00",
+      {
+        "faixa": "19:00-22:00",
+        "so_remoto": true
+      }
+    ],
+    "qua": [
+      "13:00-18:00",
+      {
+        "faixa": "19:00-22:00",
+        "so_remoto": true
+      }
+    ],
+    "qui": [
+      "13:00-18:00",
+      {
+        "faixa": "19:00-22:00",
+        "so_remoto": true
+      }
+    ],
+    "sex": [
+      "13:00-18:00",
+      {
+        "faixa": "19:00-22:00",
+        "so_remoto": true
+      }
+    ],
+    "sab": [
+      "13:00-18:00",
+      {
+        "faixa": "19:00-22:00",
+        "so_remoto": true
+      }
+    ]
+  },
+  "excecoes": [
+    {
+      "data": "2026-12-25",
+      "tipo": "folga"
+    }
+  ],
+  "ocupados": []
+}
