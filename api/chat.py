@@ -276,6 +276,19 @@ def reserve_remote(url: str, pedido: dict, timeout: float = 15) -> tuple[bool, s
 
 # --- Provedores de IA ---
 
+# Um orçamento completo passa de 14 mensagens; com uma janela curta o bot "esquecia"
+# as primeiras respostas (aparelho, problema) e perguntava de novo.
+MAX_MENSAGENS = 60
+
+
+def janela_conversa(messages: list[dict], limite: int = MAX_MENSAGENS) -> list[dict]:
+    """Últimas `limite` mensagens, sempre começando por uma fala do cliente."""
+    janela = list(messages[-limite:])
+    while janela and janela[0].get("role") == "assistant":
+        janela.pop(0)
+    return janela
+
+
 def call_gemini(system_prompt: str, messages: list[dict], api_key: str, timeout: float = 22) -> str:
     model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -284,7 +297,7 @@ def call_gemini(system_prompt: str, messages: list[dict], api_key: str, timeout:
             "role": "model" if m.get("role") == "assistant" else "user",
             "parts": [{"text": str(m.get("content", ""))}],
         }
-        for m in messages[-12:]
+        for m in janela_conversa(messages)
     ]
     payload = {
         "system_instruction": {"parts": [{"text": system_prompt}]},
@@ -313,7 +326,7 @@ def call_claude(system_prompt: str, messages: list[dict], api_key: str, timeout:
         "system": system_prompt,
         "messages": [
             {"role": "assistant" if m.get("role") == "assistant" else "user", "content": str(m.get("content", ""))}
-            for m in messages[-12:]
+            for m in janela_conversa(messages)
         ],
     }
     resp = requests.post(
@@ -339,7 +352,7 @@ def call_openai(system_prompt: str, messages: list[dict], api_key: str, timeout:
     model = os.getenv("OPENAI_MODEL", DEFAULT_OPENAI_MODEL).strip() or DEFAULT_OPENAI_MODEL
     chat_msgs = [{"role": "system", "content": system_prompt}] + [
         {"role": "assistant" if m.get("role") == "assistant" else "user", "content": str(m.get("content", ""))}
-        for m in messages[-12:]
+        for m in janela_conversa(messages)
     ]
     resp = requests.post(
         "https://api.openai.com/v1/chat/completions",

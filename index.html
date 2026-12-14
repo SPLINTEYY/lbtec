@@ -861,6 +861,18 @@
       border-top: 1px solid var(--border);
     }
 
+    .quick-replies[hidden] {
+      display: none;
+    }
+
+    .quick-replies .quick-label {
+      width: 100%;
+      margin: 0 0 2px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: #A1A1AA;
+    }
+
     .quick-replies button {
       font-family: var(--font-body);
       border: 1px solid rgba(255, 255, 255, 0.10);
@@ -2731,6 +2743,7 @@
 
     async function sendMessage(text) {
       if (!text.trim()) return;
+      hideQuick();
       addMsg(text, 'user');
       history.push({ role: 'user', content: text });
       inputEl.value = '';
@@ -2762,6 +2775,9 @@
           messagesEl.appendChild(a);
           messagesEl.scrollTop = messagesEl.scrollHeight;
         }
+        if (data.order_saved === true) {
+          showQuick('Precisa de outro orçamento?');
+        }
       } catch (err) {
         typingEl.remove();
         const reply = offlineReply(text);
@@ -2774,14 +2790,33 @@
       }
     }
 
-    QUICK.forEach((q, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = q;
-      btn.style.setProperty('--chip-delay', `${200 + idx * 50}ms`);
-      btn.onclick = () => sendMessage(q);
-      quickEl.appendChild(btn);
-    });
+    // Opções rápidas: aparecem no início, somem assim que o cliente responde
+    // e só voltam depois que um orçamento é fechado (para pedir outro).
+    function showQuick(label = '') {
+      quickEl.replaceChildren();
+      if (label) {
+        const p = document.createElement('p');
+        p.className = 'quick-label';
+        p.textContent = label;
+        quickEl.appendChild(p);
+      }
+      QUICK.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q;
+        btn.style.setProperty('--chip-delay', `${200 + idx * 50}ms`);
+        btn.onclick = () => sendMessage(q);
+        quickEl.appendChild(btn);
+      });
+      quickEl.hidden = false;
+    }
+
+    function hideQuick() {
+      quickEl.hidden = true;
+      quickEl.replaceChildren();
+    }
+
+    showQuick();
 
     formEl.addEventListener('submit', (e) => {
       e.preventDefault();
